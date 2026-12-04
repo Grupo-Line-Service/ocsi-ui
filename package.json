@@ -61,6 +61,9 @@
     "typescript": "^5.5.0",
     "vitest": "^4.1.11"
   },
+  "overrides": {
+    "source-map-js": "^1.2.2"
+  },
   "scripts": {
     "lint": "eslint .",
     "test": "vitest run",
