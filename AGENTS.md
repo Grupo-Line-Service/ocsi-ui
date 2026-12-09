@@ -180,6 +180,20 @@ está, não o registro. Ferramenta e doc: `infra-propria/vm-coordenacao/README.m
 | Execução / tarefa | Linear (Iniciativa → Projeto → Issue) |
 | Código | GitHub, commit explicando **por quê** |
 
+🔴 **E a ORDEM importa, não só o lugar** (medido em 09/12/2026, no NOC): um agente
+escreveu os quatro registros — PR, Linear, Notion e diário — **na mesma tacada, a partir da
+memória de trabalho**. O número que ele publicou estava errado, e a conferência que faltava
+**faltou quatro vezes**. Pior: os quatro registros ficaram **coerentes entre si**, porque todos
+copiaram a mesma cabeça — e coerência entre cópias **parece confirmação**.
+
+⇒ **Canal 1 é o PR**, com a medição e a prova dentro dele. **Os canais 2, 3 e 4 copiam da doc
+JÁ MERGEADA**, nunca da memória de trabalho. Assim todo número que chega ao Linear e ao Notion
+passou antes por `git diff`, CI e merge — e um erro é pego **uma vez**, não propagado quatro.
+
+🪤 **O custo de não ter esta ordem é invisível**: nada denuncia quatro registros que concordam.
+É a mesma família do §2 (*regra copiada não é regra distribuída*), com o sinal trocado — aqui a
+cópia não **congela** a regra, ela **multiplica** o erro.
+
 🔴 **O diário é UM ARQUIVO POR DIA** (padrão da casa, dono 25/10/2026). O que aconteceu, o que foi
 medido, a correção vão em **`docs/diario/AAAA-MM-DD.md`** — **crie o do dia se não existir** —, NÃO no
 `CLAUDE.md` (que é regra, não história). Cada sessão escreve a sua seção com `## título do assunto`, e **a
