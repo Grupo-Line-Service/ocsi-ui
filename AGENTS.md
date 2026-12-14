@@ -9,9 +9,14 @@ sincronização sobrescreve.
 
 > Este trecho é sincronizado a partir de
 > [`ocsi-framework/docs/governance/BLOCO_AGENTS.md`](https://github.com/Grupo-Line-Service/ocsi-framework/blob/main/docs/governance/BLOCO_AGENTS.md)
-> e é **idêntico em todos os produtos**. Para mudar, edite **lá** e rode
-> `node scripts/sincronizar-governanca.mjs` — a alteração chega sozinha a todos
-> os repositórios. Alterar este bloco no produto será sobrescrito.
+> e é **idêntico em todos os produtos**. Para mudar, edite **lá** e dê push na `main` do
+> `ocsi-framework`: o workflow **Governança OCSI** roda, **de dentro do checkout do
+> framework**, `node scripts/sincronizar-governanca.mjs --aplicar`. ⚠️ Esse caminho **não
+> existe aqui dentro do produto** — rodar o comando daqui não roda nada. O script escreve
+> pela API do GitHub e abre **um PR por repositório** da organização (**38 em 14/12/2026**;
+> a lista é MEDIDA na organização, não é lista à mão). Onde o CI passa, o auto-merge pousa
+> sozinho; onde a proteção exige gente, o PR fica **ABERTO** — então "chegou" se confere no
+> `AGENTS.md` do produto, nunca no push. Alterar este bloco no produto será sobrescrito.
 
 ### 1. Leia a fonte da verdade ANTES, documente nela DEPOIS
 
@@ -129,6 +134,46 @@ e perdiam campo. A receita é esta, sem etapa opcional:
 5. **Validar RODANDO** — abrir a tela logado. Build verde não prova que a tela
    abre (`useActionState` compilou e derrubou produção em 10/08).
 
+### 2.2 Os GANCHOS do Claude Code que fazem a seção 1 valer — onde moram e o que NÃO se faz com eles
+
+**Abra esta seção quando:** um **portão negou a sua edição**, ou você vai
+**consertar/instalar os ganchos do Claude Code** numa máquina.
+
+Esses portões não vêm de fábrica nem deste repositório: são três `hooks` do Claude Code,
+versionados desde 14/12/2026 em
+[`Grupo-Line-Service/claude-ganchos`](https://github.com/Grupo-Line-Service/claude-ganchos)
+(**privado**) — a regra do dono injetada a **cada** mensagem (`UserPromptSubmit`), **o portão
+que NEGA `Edit`/`Write`/`MultiEdit` até a doc do módulo daquele arquivo estar lida INTEIRA**
+(`PreToolUse`), e o registro de leitura que o alimenta (`PostToolUse` em `Read`; "lido" = uma
+chamada `Read` **sem** `offset`/`limit` — meia leitura não conta). Em máquina sem esses
+ganchos nada disto barra ninguém; quem **é** barrado conserta **lá**, não no produto.
+
+🔴 **O repositório É a pasta `~/.claude/scripts`, onde os ganchos rodam** — clona-se ele
+naquele caminho, e não se copia o conteúdo para dentro de um repositório de produto. É o §2
+aplicado a si mesmo: a cópia num produto congelaria e divergiria em silêncio, e nada
+denunciaria.
+
+**As duas regras que se quebram quando se mexe neles sem ler:**
+
+1. **Não conserte o gancho para passar.** Portão que nega está fazendo o trabalho dele: leia
+   a doc que ele **nomeia** e **repita a edição**. Afrouxar a trava para entregar troca a
+   seção 1 por pressa — e o próximo não sabe que ela já não cobre aquele assunto.
+2. **O mapa assunto→doc cresce por CASO PAGO, nunca por precaução** — e o **escopo se MEDE
+   antes de entrar**: quem o portão passa a barrar, quantos toques isso é, e **se quem for
+   barrado consegue resolver** lendo a doc que ele vai pedir. Padrão largo não só barra
+   demais: ele **rouba a doc certa** de quem já estava coberto (medido em 14/12/2026 —
+   `lib/telegram/` inteiro faria quem mexe no lembrete de ponto do RH ler 83 KB de doc do bot
+   da rede, porque a primeira regra que casa é a que manda). Como se prova um gancho **nos
+   dois sentidos** — que nega quem deve negar **e** que não roubou a doc de quem já estava
+   coberto — está no `README.md` de lá.
+
+⚠️ **O que NUNCA vai àquele repositório** (§5): os **tokens do Claude Code**
+(`~/.claude/.credentials.json`) e o **contexto de segurança da máquina** que mora no
+`settings.json` — IPs de LAN e VPN, caminhos de `.env.local`, namespaces de k8s, hosts de
+VPS. Isso é mapa de superfície de ataque, e "privado" não é destino para ele. Por isso o
+`.gitignore` de lá é **lista branca** (ignora tudo e libera só `*.mjs` e `*.md`): arquivo
+novo entra por **exceção escrita**.
+
 ### 3. Um agente por vez no repositório
 
 Antes de escrever, confira branch e commits recentes — **e o que ainda NÃO foi
@@ -240,6 +285,7 @@ o que uma pessoa precisa **ler de volta** às duas da manhã. Para isso existe o
 
 Referência completa: `ocsi-framework/docs/security/chaves-e-ambiente.md` — inventário por
 produto, com quais chaves são revogáveis e quais são de perda irreversível.
+
 ### 6. Entregue a MUDANÇA primeiro; a documentação vem DEPOIS
 
 > Regra do dono, 02/09/2026: *"você está demorando demais para fazer as coisas,
